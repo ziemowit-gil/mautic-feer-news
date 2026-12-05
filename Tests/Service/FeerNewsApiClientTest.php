@@ -143,6 +143,19 @@ XML;
         self::assertSame(5.0, (float) $options['max_duration']);
     }
 
+    public function testNullParametersFromMauticUseDefaults(): void
+    {
+        $url    = null;
+        $client = new FeerNewsApiClient(new MockHttpClient(function (string $m, string $u) use (&$url) {
+            $url = $u;
+
+            return new MockResponse(self::RSS);
+        }), new ArrayAdapter(), null, null, null, null, null, null);
+
+        self::assertCount(2, $client->all());
+        self::assertSame('https://feer.org.pl/aktualnosci/rss.xml', $url);
+    }
+
     private function client(callable $responder, ?AbstractLogger $logger = null): FeerNewsApiClient
     {
         return new FeerNewsApiClient(new MockHttpClient($responder), new ArrayAdapter(), $logger, 'https://feer.org.pl/api/news');

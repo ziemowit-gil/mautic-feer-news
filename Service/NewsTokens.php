@@ -14,9 +14,12 @@ class NewsTokens
     public function __construct(
         private FeerNewsApiClient $client,
         private FeerNewsRenderer $renderer,
-        private int $defaultLimit = 3,
+        int|string|null $defaultLimit = 3,
     ) {
+        $this->defaultLimit = is_numeric($defaultLimit) && (int) $defaultLimit > 0 ? (int) $defaultLimit : 3;
     }
+
+    private int $defaultLimit;
 
     /**
      * @return array<string, string> token => opis w edytorze

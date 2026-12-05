@@ -24,6 +24,11 @@ class FeerNewsApiClient
     private const ERROR_TTL = 60;
 
     private HttpClientInterface $http;
+    private string $endpoint;
+    private string $apiKey;
+    private string $authHeader;
+    private int $ttl;
+    private float $timeout;
     private CacheInterface $cache;
     private LoggerInterface $logger;
 
@@ -31,12 +36,18 @@ class FeerNewsApiClient
         ?HttpClientInterface $http = null,
         ?CacheInterface $cache = null,
         ?LoggerInterface $logger = null,
-        private string $endpoint = 'https://feer.org.pl/aktualnosci/rss.xml',
-        private string $apiKey = '',
-        private string $authHeader = 'Authorization',
-        private int $ttl = 1800,
-        private float $timeout = 5.0,
+        ?string $endpoint = null,
+        ?string $apiKey = null,
+        ?string $authHeader = null,
+        int|string|null $ttl = null,
+        int|float|string|null $timeout = null,
     ) {
+        // Mautic podaje puste parametry z config/local.php jako null.
+        $this->endpoint   = '' !== trim((string) $endpoint) ? trim((string) $endpoint) : 'https://feer.org.pl/aktualnosci/rss.xml';
+        $this->apiKey     = trim((string) $apiKey);
+        $this->authHeader = '' !== trim((string) $authHeader) ? trim((string) $authHeader) : 'Authorization';
+        $this->ttl        = is_numeric($ttl) ? (int) $ttl : 1800;
+        $this->timeout    = is_numeric($timeout) && (float) $timeout > 0 ? (float) $timeout : 5.0;
         $this->http   = $http ?? HttpClient::create();
         $this->cache  = $cache ?? new FilesystemAdapter('feer_news');
         $this->logger = $logger ?? new NullLogger();

@@ -16,11 +16,19 @@ class FeerNewsRenderer
 
     public function __construct(
         private Environment $twig,
-        private bool $showImages = true,
-        private string $fallbackText = '',
-        private string $moreUrl = 'https://feer.org.pl/aktualnosci',
+        bool|int|string|null $showImages = true,
+        ?string $fallbackText = '',
+        ?string $moreUrl = 'https://feer.org.pl/aktualnosci',
     ) {
+        // Mautic podaje puste parametry z config/local.php jako null.
+        $this->showImages   = null === $showImages ? true : filter_var($showImages, FILTER_VALIDATE_BOOL);
+        $this->fallbackText = trim((string) $fallbackText);
+        $this->moreUrl      = trim((string) $moreUrl);
     }
+
+    private bool $showImages;
+    private string $fallbackText;
+    private string $moreUrl;
 
     /**
      * @param list<NewsItem> $items
