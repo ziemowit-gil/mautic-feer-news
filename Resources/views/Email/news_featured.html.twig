@@ -1,0 +1,30 @@
+{# Wyróżniona (najnowsza) aktualność: duże zdjęcie, tytuł, zajawka i wyraźny link. #}
+{% set font = 'font-family:Arial,Helvetica,sans-serif;' %}
+{% set item = items|first %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;margin:0 auto;border-collapse:collapse;">
+{% if showImages and item.imageUrl %}
+    <tr>
+        <td style="padding:0 0 16px 0;">
+            <a href="{{ item.url }}" style="text-decoration:none;"><img src="{{ item.imageUrl }}" width="600" alt="{{ item.title }}" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></a>
+        </td>
+    </tr>
+{% endif %}
+    <tr>
+        <td style="{{ font }}padding:0 0 24px 0;">
+{% if item.date or item.category %}
+            <p style="margin:0 0 6px;{{ font }}font-size:14px;line-height:20px;color:#555555;">{% if item.date %}<time datetime="{{ item.publishedAt|date('Y-m-d') }}">{{ item.date }}</time>{% endif %}{% if item.date and item.category %} · {% endif %}{{ item.category }}</p>
+{% endif %}
+            <h2 style="margin:0 0 12px;{{ font }}font-size:24px;line-height:30px;font-weight:bold;color:#1D1D1A;"><a href="{{ item.url }}" style="color:#1D1D1A;text-decoration:none;">{{ item.title }}</a></h2>
+{% if item.excerpt %}
+            <p style="margin:0 0 16px;{{ font }}font-size:16px;line-height:24px;color:#1D1D1A;">{{ item.excerpt }}</p>
+{% endif %}
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+                <tr>
+                    <td style="background:#0F56D9;border-radius:4px;">
+                        <a href="{{ item.url }}" style="display:inline-block;padding:12px 20px;{{ font }}font-size:16px;line-height:20px;font-weight:bold;color:#FFFFFF;text-decoration:none;">Czytaj więcej: {{ item.title }}</a>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>

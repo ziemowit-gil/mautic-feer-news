@@ -1,0 +1,15 @@
+{% autoescape false %}
+{% for item in items %}
+{{ item.title }}
+{% if item.date %}{{ item.date }}{% if item.category %} · {{ item.category }}{% endif %}
+
+{% endif %}
+{% if item.excerpt %}{{ item.excerpt }}
+
+{% endif %}
+Czytaj więcej: {{ item.url }}
+
+{% endfor %}
+{% if moreUrl and not featured %}Wszystkie aktualności: {{ moreUrl }}
+{% endif %}
+{% endautoescape %}
