@@ -2,6 +2,8 @@
 
 Plugin wstawia do maili najnowsze aktualności z feer.org.pl. Pobiera je raz na 30 minut, więc wysyłka do setek odbiorców daje jedno zapytanie do strony, a nie setki. Każdy token ma wersję HTML i wersję tekstową.
 
+![Podgląd: {feer_news_featured} i {feer_news_latest} z aktualnościami z feer.org.pl](docs/podglad-maila.png)
+
 ## Tokeny
 
 | Token | Co wstawia |
