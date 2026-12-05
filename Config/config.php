@@ -6,7 +6,7 @@ return [
     'name'        => 'Aktualności FEER w mailach',
     'description' => 'Tokeny {feer_news_latest}, {feer_news_latest:N} i {feer_news_featured}: najnowsze aktualności z feer.org.pl w treści maila (HTML i wersja tekstowa), z buforowaniem.',
     'version'     => '1.0.0',
-    'author'      => 'Fundacja FEER',
+    'author'      => 'Ziemowit Gil',
 
     // Nadpisanie w config/local.php Mautica.
     'parameters' => [

@@ -1,4 +1,4 @@
-# Aktualności FEER w mailach Mautica 5/6
+# Aktualności FEER w mailach Mautica 5 i 6
 
 Plugin wstawia do maili najnowsze aktualności z feer.org.pl. Pobiera je raz na 30 minut, więc wysyłka do setek odbiorców daje jedno zapytanie do strony, a nie setki. Każdy token ma wersję HTML i wersję tekstową.
 
@@ -12,11 +12,11 @@ Plugin wstawia do maili najnowsze aktualności z feer.org.pl. Pobiera je raz na 
 | `{feer_news_latest:5}` | tyle najnowszych, ile podasz po dwukropku (1–20) |
 | `{feer_news_featured}` | najnowszą aktualność w większym układzie: duże zdjęcie, tytuł, zajawka, przycisk |
 
-Tokeny są widoczne w podpowiedziach edytora maili. Działają w treści HTML, w wersji tekstowej i w podglądzie maila w przeglądarce.
+Tokeny są widoczne w podpowiedziach edytora maili. Działają w treści HTML, w wersji tekstowej i w podglądzie maila w przeglądarce. W wersji tekstowej każda aktualność to tytuł, data, zajawka i adres. Gdy mail nie ma własnej wersji tekstowej, Mautic tworzy ją z HTML-a. Tokenów nie wstawiaj do tematu maila.
 
 ## Skąd bierze dane
 
-Domyślnie z kanału RSS `https://feer.org.pl/aktualnosci/rss.xml`. Endpoint `https://feer.org.pl/api/news` dziś nie istnieje (zwraca 404). Gdy powstanie, wystarczy zmienić `feer_news_endpoint`. Klient sam rozpozna JSON i RSS.
+Domyślnie z kanału RSS `https://feer.org.pl/aktualnosci/rss.xml` (tytuł, adres, data, kategoria, zdjęcie z `media:content`, zajawka z `content:encoded`). Endpoint `https://feer.org.pl/api/news` dziś nie istnieje (zwraca 404). Gdy powstanie, wystarczy zmienić `feer_news_endpoint`. Klient sam rozpozna JSON i RSS.
 
 W JSON-ie przyjmuje listę albo obiekt z kluczem `data`, `news` lub `items`. Rozpoznaje typowe pola API Laravela:
 
@@ -79,6 +79,8 @@ Komenda czyści bufor, od razu pobiera aktualności na nowo i pokazuje najnowsz�
 
 ## Instalacja
 
+Mautic 5 albo 6, PHP 8.1 lub nowszy:
+
 ```bash
 cd /ścieżka/do/mautica/plugins
 git clone https://github.com/ziemowit-gil/mautic-feer-news.git MauticFeerNewsBundle
@@ -92,12 +94,11 @@ Na marketing.feer.org.pl (MyDevil s89) katalog `plugins` jest w `~/domains/marke
 ## Testy
 
 ```bash
-composer install
-vendor/bin/phpunit
+cd Tests && composer install && vendor/bin/phpunit
 ```
 
-Testy sprawdzają odczyt JSON-a i RSS-u z feer.org.pl, bufor (jedno zapytanie na kilka wywołań), klucz API, limit czasu, błąd 500, przekroczony czas, pustą odpowiedź, powrót do ostatniej udanej odpowiedzi, HTML (alt, linki, brak flexa i grida), wersję tekstową, tekst zapasowy i tokeny z liczbą.
+Testy nie potrzebują Mautica ani dostępu do sieci. Sprawdzają odczyt JSON-a i RSS-u z feer.org.pl, bufor (jedno zapytanie na kilka wywołań), klucz API, limit czasu, błąd 500, przekroczony czas, pustą odpowiedź, powrót do ostatniej udanej odpowiedzi, HTML (alt, linki, brak flexa i grida), wersję tekstową, tekst zapasowy i tokeny z liczbą.
 
 ## Licencja
 
-GPL-3.0-or-later, Fundacja FEER.
+GPL-3.0-or-later. Autor: Ziemowit Gil <ziemowit.gil@gmail.com>.

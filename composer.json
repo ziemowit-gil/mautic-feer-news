@@ -3,27 +3,24 @@
     "description": "Mautic 5/6: najnowsze aktualności z feer.org.pl w mailach (tokeny, cache, HTML zgodny z WCAG i wersja tekstowa).",
     "type": "mautic-plugin",
     "license": "GPL-3.0-or-later",
-    "keywords": ["mautic", "plugin", "newsletter", "rss", "feer"],
+    "authors": [
+        {
+            "name": "Ziemowit Gil",
+            "email": "ziemowit.gil@gmail.com"
+        }
+    ],
+    "keywords": [
+        "mautic",
+        "plugin",
+        "newsletter",
+        "rss",
+        "feer"
+    ],
     "require": {
         "php": ">=8.1",
         "mautic/core-lib": "^5.0 || ^6.0"
     },
-    "require-dev": {
-        "phpunit/phpunit": "^10.5",
-        "symfony/http-client": "^6.4 || ^7.0",
-        "symfony/cache": "^6.4 || ^7.0",
-        "twig/twig": "^3.8",
-        "psr/log": "^3.0"
-    },
-    "autoload-dev": {
-        "psr-4": {
-            "MauticPlugin\\MauticFeerNewsBundle\\": ""
-        }
-    },
     "extra": {
         "install-directory-name": "MauticFeerNewsBundle"
-    },
-    "config": {
-        "platform-check": false
     }
 }
