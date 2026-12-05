@@ -3,3 +3,4 @@ Tests/composer.lock
 Tests/.phpunit.cache/
 vendor/
 composer.lock
+Tests/.phpunit.result.cache
