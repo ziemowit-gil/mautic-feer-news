@@ -229,7 +229,8 @@ class FeerNewsApiClient
             $out[] = new NewsItem(
                 title: $title,
                 url: $url,
-                excerpt: self::excerpt(self::text((string) $item->description)),
+                // content:encoded ma akapity, więc po zdjęciu znaczników słowa się nie sklejają (opis w RSS bywa sklejony).
+                excerpt: self::excerpt(self::text((string) ($item->children('http://purl.org/rss/1.0/modules/content/')->encoded ?? '') ?: (string) $item->description)),
                 publishedAt: self::date((string) $item->pubDate),
                 imageUrl: null !== $image && self::isHttpUrl($image) ? $image : null,
                 category: '' !== ($c = trim((string) $item->category)) ? $c : null,
@@ -259,7 +260,8 @@ class FeerNewsApiClient
         if (!is_scalar($v)) {
             return '';
         }
-        $v = html_entity_decode(strip_tags(str_replace(['</p>', '<br>', '<br/>', '<br />'], ' ', (string) $v)), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $v = (string) preg_replace('~<(br\s*/?|/(p|div|li|h[1-6]|blockquote|tr|td))>~i', ' ', (string) $v);
+        $v = html_entity_decode(strip_tags($v), ENT_QUOTES | ENT_HTML5, 'UTF-8');
 
         return trim((string) preg_replace('/\s+/u', ' ', $v));
     }

@@ -24,9 +24,9 @@ JSON;
 
     private const RSS = <<<'XML'
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>FEER</title>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>FEER</title>
 <item><title>Power Automate w NGO</title><link>https://feer.org.pl/aktualnosci/power-automate</link><pubDate>Thu, 03 Dec 2026 20:19:00 +0000</pubDate><category>Wydarzenie Partnera</category><description>Szkolenie dla organizacji.</description><media:content url="https://feer.org.pl/storage/362/a.webp" medium="image"/></item>
-<item><title>Forum Dostępności</title><link>https://feer.org.pl/aktualnosci/forum</link><pubDate>Mon, 30 Nov 2026 10:00:00 +0000</pubDate><description>Zapraszamy.</description></item>
+<item><title>Forum Dostępności</title><link>https://feer.org.pl/aktualnosci/forum</link><pubDate>Mon, 30 Nov 2026 10:00:00 +0000</pubDate><description>Materiał partneraJeżeli masz pytania</description><content:encoded><![CDATA[<div><p>Materiał partnera</p><p>Jeżeli masz <b>pytania</b></p></div>]]></content:encoded></item>
 </channel></rss>
 XML;
 
@@ -55,6 +55,7 @@ XML;
         self::assertSame('Wydarzenie Partnera', $items[0]->category);
         self::assertSame('03.12.2026', $items[0]->date());
         self::assertNull($items[1]->imageUrl);
+        self::assertSame('Materiał partnera Jeżeli masz pytania', $items[1]->excerpt, 'zajawka z content:encoded, bez sklejonych słów');
     }
 
     public function testCachesResponse(): void
